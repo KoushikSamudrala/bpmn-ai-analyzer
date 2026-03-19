@@ -1,0 +1,27 @@
+fastapi==0.111.0
+uvicorn[standard]==0.29.0
+pydantic==2.7.0
+pydantic-settings==2.2.1
+
+# NLP
+spacy==3.7.4
+google-generativeai==0.5.4
+
+# BPMN / Process Mining
+pm4py==2.7.11
+lxml==5.2.1
+
+# Database
+sqlalchemy==2.0.29
+psycopg2-binary==2.9.9
+alembic==1.13.1
+
+# HTTP
+httpx==0.27.0
+requests==2.31.0
+
+# Utilities
+python-dotenv==1.0.1
+loguru==0.7.2
+pytest==8.2.0
+httpx==0.27.0

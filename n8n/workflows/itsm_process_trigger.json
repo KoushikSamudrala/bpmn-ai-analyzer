@@ -1,0 +1,61 @@
+{
+  "name": "ITSM BPMN Analyzer Trigger",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{"field": "hours", "hoursInterval": 6}]
+        }
+      },
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "bpmn-trigger",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "name": "Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [240, 480]
+    },
+    {
+      "parameters": {
+        "url": "http://api:8000/analyze",
+        "method": "POST",
+        "sendBody": true,
+        "contentType": "json",
+        "body": {
+          "text": "={{$json.process_text || 'Default: User submits a ticket. Support reviews it. If critical, escalate to L2. Otherwise resolve.'  }}",
+          "process_name": "={{$json.process_name || 'Scheduled ITSM Analysis'}}"
+        }
+      },
+      "name": "Call BPMN Analyzer API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [480, 390]
+    },
+    {
+      "parameters": {
+        "url": "http://api:8000/kpis",
+        "method": "GET"
+      },
+      "name": "Fetch KPIs",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [720, 390]
+    }
+  ],
+  "connections": {
+    "Schedule Trigger": {"main": [[{"node": "Call BPMN Analyzer API", "type": "main", "index": 0}]]},
+    "Webhook Trigger": {"main": [[{"node": "Call BPMN Analyzer API", "type": "main", "index": 0}]]},
+    "Call BPMN Analyzer API": {"main": [[{"node": "Fetch KPIs", "type": "main", "index": 0}]]}
+  },
+  "active": false,
+  "settings": {}
+}
